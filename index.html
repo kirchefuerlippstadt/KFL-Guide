@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DER KFL-GUIDE</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+  /* Schriften liegen im Ordner fonts, es wird nichts von Google geladen */
+  @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url(fonts/inter-latin-wght-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url(fonts/poppins-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url(fonts/poppins-latin-700-normal.woff2) format('woff2'); }
 
   :root {
     /* KFL-Palette: nur diese sechs Farben */
@@ -693,12 +696,16 @@
     background: var(--green);
     color: var(--cream);
     text-align: center;
-    padding: 20px;
+    /* unten Platz, damit der feste Spenden-Knopf die Links nicht verdeckt */
+    padding: 20px 20px 88px;
     font-size: 11px;
     letter-spacing: 0.05em;
   }
 
   .footer strong { color: var(--gold); }
+
+  .recht { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; margin-top: 6px; font-size: 13px; letter-spacing: 0; }
+  .recht a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: inherit; text-underline-offset: 3px; }
 
   /* ── RESPONSIVE ── */
   @media (max-width: 380px) {
@@ -1275,6 +1282,10 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
 <!-- FOOTER -->
 <div class="footer">
   <strong>Kirche für Lippstadt</strong> · kirchefuerlippstadt.de
+  <div class="recht">
+    <a href="https://steps.kirchefuerlippstadt.de/impressum/" target="_blank" rel="noopener">Impressum</a>
+    <a href="https://steps.kirchefuerlippstadt.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
+  </div>
 </div>
 
 <script>
