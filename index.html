@@ -830,6 +830,29 @@
   .bekehrung-btn-share:hover { background: var(--hellbraun); color: var(--anthrazit); }
   .completion-icon svg { color: var(--anthrazit); }
 
+  /* ── PUNKTE WEICH AUF- UND ZUKLAPPEN ── */
+  .step-auf {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .step-auf > * { min-height: 0; overflow: hidden; }
+  .step-auf .step-note { display: block; }
+  .step-auf .step-action { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0; }
+  .step-auf .step-action::before { content: ''; flex: 0 0 100%; height: 4px; }
+  .step.active .step-auf, .step.done .step-auf.text {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+  .bereit .step-auf { transition: grid-template-rows 0.7s cubic-bezier(.4,0,.2,1), opacity 0.6s ease, visibility 0.7s; }
+  .bereit .step.active .step-auf { transition: grid-template-rows 0.7s cubic-bezier(.4,0,.2,1), opacity 0.5s ease 0.2s, visibility 0s; }
+  .bereit .step-body, .bereit .step-body::before { transition-duration: 0.7s; }
+  @media (prefers-reduced-motion: reduce) {
+    .bereit .step-auf, .bereit .step.active .step-auf, .bereit .step-body { transition: none; }
+  }
+
   /* ── DUNKELMODUS: nur die sechs KFL-Palettenfarben ── */
   :root[data-theme=dark] {
     color-scheme: dark;
@@ -1206,6 +1229,34 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
   let skipped = new Set();
   let activeStep = 0;
 
+  // Text und Knöpfe jedes Punkts in eine Hülle setzen, deren Höhe sich animieren lässt
+  document.querySelectorAll('.step-note, .step-action').forEach(el => {
+    const huelle = document.createElement('div');
+    huelle.className = 'step-auf ' + (el.classList.contains('step-note') ? 'text' : 'knoepfe');
+    el.replaceWith(huelle);
+    huelle.appendChild(el);
+  });
+
+  // Scrollt den Punkt in die Mitte und folgt dabei den Höhen, die sich noch ändern
+  let scrollLauf = 0;
+  function scrollZuSchritt(idx) {
+    const el = document.getElementById('step-' + idx), lauf = ++scrollLauf, von = window.scrollY;
+    const dauer = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800;
+    const start = performance.now();
+    const schritt = jetzt => {
+      if (lauf !== scrollLauf) return;
+      const t = dauer ? Math.min(1, Math.max(0, (jetzt - start) / dauer)) : 1;
+      const weich = t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);
+      const r = el.getBoundingClientRect();
+      const ziel = Math.max(0, window.scrollY + r.top + r.height / 2 - window.innerHeight / 2);
+      window.scrollTo(0, von + (ziel - von) * weich);
+      if (t < 1) requestAnimationFrame(schritt);
+    };
+    requestAnimationFrame(schritt);
+  }
+  // Wer selbst scrollt, hat Vorrang
+  ['wheel', 'touchmove'].forEach(e => addEventListener(e, () => { scrollLauf++; }, { passive: true }));
+
   function init() {
     const saved = localStorage.getItem('kfl-completed');
     if (saved) completed = new Set(JSON.parse(saved));
@@ -1272,7 +1323,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
     save();
     renderAll();
     setTimeout(() => {
-      document.getElementById('step-' + idx).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      scrollZuSchritt(idx);
     }, 50);
   }
 
@@ -1287,7 +1338,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
     renderAll();
     // Scroll into view
     setTimeout(() => {
-      document.getElementById('step-' + idx).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      scrollZuSchritt(idx);
     }, 50);
   }
 
@@ -1323,7 +1374,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
     renderAll();
     if (nextIdx < TOTAL) {
       setTimeout(() => {
-        document.getElementById('step-' + nextIdx).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        scrollZuSchritt(nextIdx);
       }, 200);
     }
   }
@@ -1350,7 +1401,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
     const nextIdx = idx + 1;
     if (nextIdx < TOTAL) {
       setTimeout(() => {
-        document.getElementById('step-' + nextIdx).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        scrollZuSchritt(nextIdx);
       }, 400);
     }
   }
@@ -1394,6 +1445,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
   }
 
   init();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('bereit')));
 
   function openDonate() {
     document.getElementById('donateModal').classList.add('open');
