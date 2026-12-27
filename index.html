@@ -650,13 +650,6 @@
     to { transform: translateY(0); }
   }
 
-  .modal-handle {
-    width: 40px;
-    height: 4px;
-    background: var(--cream-dark);
-    border-radius: 99px;
-    margin: 0 auto 24px;
-  }
 
   .modal h3 {
     font-family: 'Poppins', sans-serif;
@@ -760,14 +753,6 @@
 
   .paypal-btn:hover { background: var(--green-light); }
 
-  .modal-close {
-    display: block;
-    text-align: center;
-    margin-top: 16px;
-    font-size: 13px;
-    color: var(--muted);
-    cursor: pointer;
-  }
 
   /* ── FOOTER ── */
   .footer {
@@ -852,6 +837,38 @@
   @media (prefers-reduced-motion: reduce) {
     .bereit .step-auf, .bereit .step.active .step-auf, .bereit .step-body { transition: none; }
   }
+
+  /* ── KOPF DES SPENDENFENSTERS: X bleibt beim Scrollen sichtbar ── */
+  .modal { padding-top: 0; padding-bottom: 32px; }
+  .modal-kopf {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 0 14px;
+    background: var(--cream);
+  }
+  [data-theme=dark] .modal-kopf { background: var(--hellgruen); }
+  .modal .modal-kopf h3 { margin: 0; min-width: 0; }
+  .modal-x {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--hellbraun);
+    color: var(--anthrazit);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .modal-x:hover { background: var(--dunkelbraun); color: var(--cremeweiss); }
+  .modal-x svg { width: 20px; height: 20px; }
 
   /* ── QR-CODE IM SPENDENFENSTER ── */
   .modal { max-height: 94vh; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain; }
@@ -1213,9 +1230,11 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
 
 <!-- DONATE MODAL -->
 <div class="modal-overlay" id="donateModal" onclick="closeDonateOutside(event)">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <h3>KFL unterstützen</h3>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="donateTitel">
+    <div class="modal-kopf">
+      <h3 id="donateTitel">KFL unterstützen</h3>
+      <button class="modal-x" type="button" aria-label="Schließen" onclick="closeDonate()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
     <p class="modal-intro">Als Freikirche erheben wir keine Kirchensteuern – wir werden zu 100% von freiwilligen Spendern getragen. Danke für deine Unterstützung!</p>
 
     <div class="donate-card">
@@ -1254,7 +1273,6 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
       </div></div>
     </div>
 
-    <span class="modal-close" onclick="closeDonate()">Schließen</span>
   </div>
 </div>
 
@@ -1495,6 +1513,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
 
   function openDonate() {
     document.getElementById('donateModal').classList.add('open');
+    document.querySelector('#donateModal .modal').scrollTop = 0;
     document.body.style.overflow = 'hidden';
   }
 
@@ -1514,6 +1533,8 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
     const mit = t => { fenster.scrollTop = fenster.scrollHeight; if (t - start < 700 && box.classList.contains('auf')) requestAnimationFrame(mit); };
     if (fenster.scrollHeight > fenster.clientHeight || fenster.clientHeight + 160 > innerHeight * 0.94) requestAnimationFrame(mit);
   }
+
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeDonate(); });
 
   function closeDonateOutside(e) {
     if (e.target === document.getElementById('donateModal')) closeDonate();
