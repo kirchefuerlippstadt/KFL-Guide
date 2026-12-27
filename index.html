@@ -149,7 +149,7 @@
     padding: 24px 16px 40px;
     display: flex;
     flex-direction: column;
-    gap: 0;
+    gap: 12px;
     max-width: 520px;
     margin: 0 auto;
   }
@@ -441,62 +441,6 @@
   .step.highlight.done .step-tag { color: var(--green); }
   .step.highlight.done .step-title { color: var(--brown-muted); }
   .step.highlight.done .step-note { color: var(--muted); }
-
-  /* ── COMPLETION SCREEN ── */
-  .completion {
-    display: none;
-    text-align: center;
-    padding: 60px 32px;
-    background: var(--green);
-    min-height: 60vh;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-  }
-
-  .completion.visible { display: flex; }
-
-  .completion-inner {
-    max-width: 360px;
-    margin: 0 auto;
-  }
-
-  .completion-icon {
-    width: 80px; height: 80px;
-    border-radius: 50%;
-    background: var(--gold);
-    margin: 0 auto 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .completion-icon svg {
-    width: 36px; height: 36px;
-    color: var(--cream);
-  }
-
-  .completion h2 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 28px;
-    color: var(--cream);
-    margin-bottom: 14px;
-  }
-
-  .completion p {
-    font-size: 15px;
-    color: var(--cream);
-    line-height: 1.7;
-  }
-
-  .completion-reset {
-    margin-top: 32px;
-    display: inline-block;
-    font-size: 13px;
-    color: var(--cream);
-    text-decoration: underline;
-    cursor: pointer;
-  }
 
   /* ── BEKEHRUNG MODAL ── */
   .bekehrung-overlay {
@@ -803,7 +747,6 @@
   .step.highlight .btn-primary { color: var(--anthrazit) !important; }
   .donate-btn, .bekehrung-btn-share { background: var(--dunkelbraun); color: var(--cream); }
   .bekehrung-btn-share:hover { background: var(--hellbraun); color: var(--anthrazit); }
-  .completion-icon svg { color: var(--anthrazit); }
 
   /* ── PUNKTE WEICH AUF- UND ZUKLAPPEN ── */
   .step-auf {
@@ -859,6 +802,64 @@
   }
   .modal-x:hover { background: var(--dunkelbraun); color: var(--cremeweiss); }
   .modal-x svg { width: 20px; height: 20px; }
+
+  /* ── FENSTER "WILLKOMMEN IM TEAM": mittig, blendet weich ein ── */
+  #teamModal { align-items: center; padding: 16px; animation: team-grund 0.4s ease both; }
+  #teamModal .modal {
+    max-width: 440px;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    padding-bottom: 24px;
+    border-radius: 24px;
+    animation: team-auf 0.5s cubic-bezier(.3,.8,.3,1) both;
+  }
+  @keyframes team-grund { from { opacity: 0; } }
+  @keyframes team-auf { from { opacity: 0; transform: scale(0.92); } }
+  @media (prefers-reduced-motion: reduce) { #teamModal, #teamModal .modal { animation: none; } }
+  .modal-kopf h3 { text-wrap: balance; }
+  .team-text { font-size: 15px; line-height: 1.6; color: var(--brown-muted); }
+  .offen { margin-top: 18px; }
+  .offen[hidden], .von-vorne[hidden] { display: none; }
+  .offen ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
+  .offen button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--hellbraun);
+    border-radius: 14px;
+    background: none;
+    color: var(--brown);
+    font: 600 14px/1.35 'Poppins', sans-serif;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-theme=dark] .offen button { background: var(--green); border-color: var(--green); }
+  .offen button b {
+    flex: none;
+    width: 2.2em;
+    height: 2.2em;
+    border: 2px solid var(--hellbraun);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+  }
+  .offen button span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .offen button svg { flex: none; width: 18px; height: 18px; color: var(--hellbraun); }
+  .von-vorne {
+    display: block;
+    margin: -16px auto 32px;
+    padding: 12px;
+    border: 0;
+    background: none;
+    color: var(--brown-muted);
+    font: 500 13px 'Inter', sans-serif;
+    text-decoration: underline;
+    cursor: pointer;
+  }
 
   /* ── QR-CODE IM SPENDENFENSTER ── */
   .modal { max-height: 94vh; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain; }
@@ -957,9 +958,8 @@
   [data-theme=dark] .donate-card { background: var(--green); border-color: var(--green); }
   [data-theme=dark] .donate-note { background: var(--hellgruen); }
   [data-theme=dark] .copy-btn.copied { background: var(--gold); border-color: var(--gold); color: var(--anthrazit); }
-  [data-theme=dark] :is(.bekehrung-modal p, .bekehrung-btn-skip, .completion p, .completion-reset) { color: var(--cream); }
+  [data-theme=dark] :is(.bekehrung-modal p, .bekehrung-btn-skip) { color: var(--cream); }
   [data-theme=dark] .bekehrung-btn-skip { border-color: var(--gold); }
-  [data-theme=dark] .completion-icon svg { color: var(--anthrazit); }
 </style>
 <script>{const R=document.documentElement;let t=null;try{t=localStorage.getItem("kfl-theme")}catch(e){}
 if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}</script>
@@ -1188,17 +1188,8 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
 
 </div>
 
-<!-- COMPLETION -->
-<div class="completion" id="completion">
-  <div class="completion-inner">
-    <div class="completion-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-    </div>
-    <h2>Willkommen im Team! 🎉</h2>
-    <p>Du bist alle Schritte gegangen und jetzt Teil des Teams. Wir freuen uns auf alles, was Gott durch dich wirken wird.</p>
-    <span class="completion-reset" onclick="resetAll()">Von vorne beginnen</span>
-  </div>
-</div>
+<!-- Erscheint unter der Liste, wenn alle Schritte erledigt sind -->
+<button class="von-vorne" id="vonVorne" type="button" onclick="resetAll()" hidden>Von vorne beginnen</button>
 
 <!-- BEKEHRUNG MODAL -->
 <div class="bekehrung-overlay" id="bekehrungModal">
@@ -1208,6 +1199,22 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
     <p>Die Engel im Himmel jubeln. Und auch wir würden uns freuen, wenn du diesen Schritt mit uns teilst.</p>
     <button class="bekehrung-btn-share" onclick="shareWithCommunity()">💬 Mit der Community teilen</button>
     <button class="bekehrung-btn-skip" onclick="closeBekehrungModal()">Bin schon länger bekehrt</button>
+  </div>
+</div>
+
+<!-- FENSTER "WILLKOMMEN IM TEAM": öffnet sich, wenn Schritt 10 abgehakt wird -->
+<div class="modal-overlay" id="teamModal" onclick="if (event.target === this) closeTeam()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="teamTitel">
+    <div class="modal-kopf">
+      <h3 id="teamTitel">Willkommen im Team! 🎉</h3>
+      <button class="modal-x" type="button" aria-label="Schließen" onclick="closeTeam()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <p class="team-text">Schön, dass du dich einbringst. Wir freuen uns auf alles, was Gott durch dich wirken wird.</p>
+    <!-- Nur sichtbar, solange Schritte offen sind; die Liste füllt openTeam() -->
+    <div class="offen" id="offen">
+      <p class="team-text">Falls du noch etwas nachholen möchtest, diese Schritte sind noch offen:</p>
+      <ul id="offenListe"></ul>
+    </div>
   </div>
 </div>
 
@@ -1347,17 +1354,45 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
     document.getElementById('progressCount').textContent = pct + '%';
     document.getElementById('progressLabel').textContent = `Schritt ${reallyDone}/${TOTAL}`;
 
-    // Completion screen
-    const stepsList = document.getElementById('stepsList');
-    const completionEl = document.getElementById('completion');
-    const allDone = [...Array(TOTAL).keys()].every(i => completed.has(i) && !skipped.has(i));
-    if (allDone) {
-      stepsList.style.display = 'none';
-      completionEl.classList.add('visible');
-    } else {
-      stepsList.style.display = 'flex';
-      completionEl.classList.remove('visible');
-    }
+    document.getElementById('vonVorne').hidden = offeneSchritte().length > 0;
+  }
+
+  function istErledigt(i) {
+    return completed.has(i) && !skipped.has(i);
+  }
+
+  function offeneSchritte() {
+    return [...Array(TOTAL).keys()].filter(i => !istErledigt(i));
+  }
+
+  // Fenster "Willkommen im Team" mit den Schritten, die noch offen sind
+  function openTeam() {
+    if (!istErledigt(TOTAL - 1)) return;
+    const offen = offeneSchritte(), fenster = document.getElementById('teamModal');
+    document.getElementById('offen').hidden = !offen.length;
+    document.getElementById('offenListe').replaceChildren(...offen.map(i => {
+      const li = document.createElement('li'), knopf = document.createElement('button');
+      knopf.type = 'button';
+      knopf.innerHTML = '<b></b><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+      knopf.querySelector('b').textContent = i + 1;
+      knopf.querySelector('span').textContent = document.querySelector('#step-' + i + ' .step-title').textContent;
+      knopf.addEventListener('click', () => { closeTeam(); handleStep(i); });
+      li.appendChild(knopf);
+      return li;
+    }));
+    fenster.classList.add('open');
+    fenster.querySelector('.modal').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeTeam() {
+    document.getElementById('teamModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Schritt 10 abgehakt oder danach der letzte offene Schritt erledigt
+  function teamFensterFaellig(idx) {
+    return idx === TOTAL - 1 || (istErledigt(TOTAL - 1) && !offeneSchritte().length);
   }
 
   function uncompleteStep(idx) {
@@ -1414,6 +1449,12 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
     orb.style.transform = 'scale(1.2)';
     setTimeout(() => { orb.style.transform = 'scale(1)'; }, 300);
 
+    // Kurz den Haken zeigen, dann das Fenster öffnen
+    if (teamFensterFaellig(idx)) {
+      setTimeout(openTeam, 700);
+      return;
+    }
+
     // Auto-scroll to next step
     const nextIdx = idx + 1;
     if (nextIdx < TOTAL) {
@@ -1425,6 +1466,8 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
 
   function resetAll() {
     completed = new Set();
+    skipped = new Set();
+    activeStep = 0;
     save();
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1444,10 +1487,12 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
   function closeBekehrungModal() {
     document.getElementById('bekehrungModal').classList.remove('open');
     document.body.style.overflow = '';
+    if (teamFensterFaellig(5)) {
+      setTimeout(openTeam, 400);
+      return;
+    }
     // Scroll to next step
-    setTimeout(() => {
-      document.getElementById('step-6').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 300);
+    setTimeout(() => scrollZuSchritt(6), 300);
   }
 
   function shareWithCommunity() {
@@ -1482,7 +1527,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
     if (fenster.scrollHeight > fenster.clientHeight || fenster.clientHeight + 160 > innerHeight * 0.94) requestAnimationFrame(mit);
   }
 
-  addEventListener('keydown', e => { if (e.key === 'Escape') closeDonate(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeDonate(); closeTeam(); } });
 
   function closeDonateOutside(e) {
     if (e.target === document.getElementById('donateModal')) closeDonate();
