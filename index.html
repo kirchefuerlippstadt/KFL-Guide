@@ -8,16 +8,25 @@
   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
 
   :root {
-    --green: #2D4A3E;
-    --green-light: #3a5e50;
-    --gold: #C4956A;
-    --gold-light: #d4a87c;
-    --cream: #FAF7F2;
-    --cream-dark: #F0EAE0;
-    --brown: #3D2B1F;
-    --brown-muted: #6b4f3a;
-    --text: #1a1a1a;
-    --muted: #8a7a6a;
+    /* KFL-Palette: nur diese sechs Farben */
+    --anthrazit: #171717;
+    --cremeweiss: #F9F7F6;
+    --hellgruen: #3F4F44;
+    --dunkelgruen: #2C3930;
+    --hellbraun: #BA8B68;
+    --dunkelbraun: #8D5637;
+
+    --green: var(--dunkelgruen);
+    --green-light: var(--hellgruen);
+    --gold: var(--hellbraun);
+    --gold-light: var(--hellbraun);
+    --cream: var(--cremeweiss);
+    --cream-dark: var(--hellbraun);
+    --brown: var(--anthrazit);
+    --brown-muted: var(--hellgruen);
+    --text: var(--anthrazit);
+    --muted: var(--hellgruen);
+    --akzent: var(--dunkelbraun);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -46,7 +55,7 @@
     top: -60px; right: -60px;
     width: 200px; height: 200px;
     border-radius: 50%;
-    background: rgba(196,149,106,0.15);
+    background: var(--hellgruen);
   }
 
   .header::after {
@@ -55,7 +64,7 @@
     bottom: -40px; left: -40px;
     width: 140px; height: 140px;
     border-radius: 50%;
-    background: rgba(196,149,106,0.1);
+    background: var(--hellgruen);
   }
 
   .logo-wrap {
@@ -85,14 +94,14 @@
 
   .header p {
     font-size: 14px;
-    color: rgba(250,247,242,0.7);
+    color: var(--cream);
     font-weight: 400;
   }
 
   /* ── PROGRESS BANNER ── */
   .progress-banner {
     background: var(--cream-dark);
-    border-bottom: 1px solid rgba(196,149,106,0.3);
+    border-bottom: 1px solid rgba(186,139,104,0.3);
     padding: 16px 24px;
     display: flex;
     align-items: center;
@@ -114,7 +123,7 @@
   .progress-track {
     flex: 1;
     height: 6px;
-    background: rgba(196,149,106,0.25);
+    background: var(--hellgruen);
     border-radius: 99px;
     overflow: hidden;
   }
@@ -212,7 +221,7 @@
   /* Completed state */
   .step.done .step-orb {
     border-color: var(--green);
-    box-shadow: 0 0 0 4px rgba(45,74,62,0.12);
+    box-shadow: 0 0 0 4px rgba(44,57,48,0.12);
   }
 
   .step.done .step-orb::after {
@@ -231,23 +240,23 @@
   /* Active / current step */
   .step.active .step-orb {
     border-color: var(--gold-light);
-    box-shadow: 0 0 0 6px rgba(196,149,106,0.2);
+    box-shadow: 0 0 0 6px rgba(186,139,104,0.2);
     animation: pulse 2s ease-in-out infinite;
   }
 
   @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 4px rgba(196,149,106,0.2); }
-    50% { box-shadow: 0 0 0 10px rgba(196,149,106,0.08); }
+    0%, 100% { box-shadow: 0 0 0 4px rgba(186,139,104,0.2); }
+    50% { box-shadow: 0 0 0 10px rgba(186,139,104,0.08); }
   }
 
   /* Step body */
   .step-body {
     flex: 1;
-    background: white;
+    background: var(--cream);
     border-radius: 16px;
     padding: 16px 18px;
     border: 1.5px solid var(--cream-dark);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    box-shadow: 0 2px 8px rgba(23,23,23,0.04);
     transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
     position: relative;
     overflow: hidden;
@@ -266,7 +275,7 @@
 
   .step.active .step-body {
     border-color: var(--gold);
-    box-shadow: 0 4px 16px rgba(196,149,106,0.18);
+    box-shadow: 0 4px 16px rgba(186,139,104,0.18);
   }
 
   .step.active .step-body::before {
@@ -274,8 +283,8 @@
   }
 
   .step.done .step-body {
-    background: #f4f9f6;
-    border-color: rgba(45,74,62,0.2);
+    background: var(--cream);
+    border-color: rgba(44,57,48,0.2);
   }
 
   .step.done .step-body::before {
@@ -339,7 +348,7 @@
 
   .step.skipped .step-body {
     background: var(--cream) !important;
-    border-color: rgba(138,122,106,0.2) !important;
+    border-color: rgba(63,79,68,0.2) !important;
   }
 
   .step.skipped .step-body::before {
@@ -429,13 +438,13 @@
   }
 
   .step.highlight.done .step-body {
-    background: #f4f9f6;
-    border-color: rgba(45,74,62,0.2);
+    background: var(--cream);
+    border-color: rgba(44,57,48,0.2);
   }
 
-  .step.highlight .step-tag { color: rgba(250,247,242,0.6); }
+  .step.highlight .step-tag { color: var(--cream); }
   .step.highlight .step-title { color: var(--cream); font-size: 18px; }
-  .step.highlight .step-note { color: rgba(250,247,242,0.75); }
+  .step.highlight .step-note { color: var(--cream); }
   .step.highlight .step-note a { color: var(--gold-light); }
   .step.highlight .step-body::before { background: var(--gold); opacity: 1; }
 
@@ -474,7 +483,7 @@
 
   .completion-icon svg {
     width: 36px; height: 36px;
-    color: white;
+    color: var(--cream);
   }
 
   .completion h2 {
@@ -486,7 +495,7 @@
 
   .completion p {
     font-size: 15px;
-    color: rgba(250,247,242,0.82);
+    color: var(--cream);
     line-height: 1.7;
   }
 
@@ -494,7 +503,7 @@
     margin-top: 32px;
     display: inline-block;
     font-size: 13px;
-    color: rgba(250,247,242,0.45);
+    color: var(--cream);
     text-decoration: underline;
     cursor: pointer;
   }
@@ -504,7 +513,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.55);
+    background: rgba(23,23,23,0.55);
     z-index: 200;
     align-items: center;
     justify-content: center;
@@ -546,7 +555,7 @@
 
   .bekehrung-modal p {
     font-size: 14px;
-    color: rgba(250,247,242,0.82);
+    color: var(--cream);
     line-height: 1.65;
     margin-bottom: 24px;
   }
@@ -574,8 +583,8 @@
     width: 100%;
     padding: 12px;
     background: transparent;
-    color: rgba(250,247,242,0.6);
-    border: 1.5px solid rgba(250,247,242,0.2);
+    color: var(--cream);
+    border: 1.5px solid rgba(249,247,246,0.2);
     border-radius: 12px;
     font-size: 13px;
     font-weight: 600;
@@ -584,7 +593,7 @@
     transition: border-color 0.2s;
   }
 
-  .bekehrung-btn-skip:hover { border-color: rgba(250,247,242,0.5); }
+  .bekehrung-btn-skip:hover { border-color: rgba(249,247,246,0.5); }
 
   /* ── DONATE BUTTON ── */
   .donate-btn {
@@ -600,7 +609,7 @@
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(196,149,106,0.45);
+    box-shadow: 0 4px 16px rgba(186,139,104,0.45);
     display: flex;
     align-items: center;
     gap: 7px;
@@ -610,7 +619,7 @@
 
   .donate-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(196,149,106,0.55);
+    box-shadow: 0 6px 20px rgba(186,139,104,0.55);
   }
 
   /* ── DONATE MODAL ── */
@@ -618,7 +627,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.5);
+    background: rgba(23,23,23,0.5);
     z-index: 200;
     align-items: flex-end;
     justify-content: center;
@@ -665,7 +674,7 @@
   }
 
   .donate-card {
-    background: white;
+    background: var(--cream);
     border-radius: 14px;
     padding: 16px;
     margin-bottom: 12px;
@@ -724,7 +733,7 @@
     line-height: 1.5;
     margin-top: 8px;
     padding: 8px 12px;
-    background: rgba(196,149,106,0.08);
+    background: var(--cream);
     border-radius: 8px;
     border-left: 3px solid var(--gold);
   }
@@ -736,8 +745,8 @@
     gap: 8px;
     width: 100%;
     padding: 13px;
-    background: #0070ba;
-    color: white;
+    background: var(--green);
+    color: var(--cream);
     border: none;
     border-radius: 12px;
     font-size: 14px;
@@ -749,7 +758,7 @@
     transition: background 0.2s;
   }
 
-  .paypal-btn:hover { background: #005ea6; }
+  .paypal-btn:hover { background: var(--green-light); }
 
   .modal-close {
     display: block;
@@ -763,7 +772,7 @@
   /* ── FOOTER ── */
   .footer {
     background: var(--green);
-    color: rgba(250,247,242,0.5);
+    color: var(--cream);
     text-align: center;
     padding: 20px;
     font-size: 11px;
@@ -777,13 +786,120 @@
     .header h1 { font-size: 26px; }
     .steps { padding: 16px 10px 40px; }
   }
+
+  /* ── HELL/DUNKEL-SCHALTER ── */
+  #theme {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 44px; height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    background: none;
+    color: var(--cream);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #theme svg { width: 20px; height: 20px; }
+  #theme .sun { display: none; }
+  :root[data-theme=dark] #theme .sun { display: block; }
+  :root[data-theme=dark] #theme .moon { display: none; }
+  #theme:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* Hell/Dunkel wächst als Kreis aus dem Knopf */
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) { z-index: 1; }
+
+  /* ── HELLE ANSICHT: lesbare Akzente in Dunkelbraun ── */
+  .header::after { left: -76px; }
+  .logo-wrap, .header h1, .header p { position: relative; z-index: 1; }
+  .progress-banner { background: var(--cream); }
+  .step-body { border-color: var(--cream-dark); box-shadow: none; }
+  .step-orb .step-num, .step .step-tag::after, .step.active .step-tag, .step-note a { color: var(--akzent); opacity: 1; }
+  .step.highlight:not(.done):not(.skipped) .step-tag::after, .step.highlight .step-note a { color: var(--cream); }
+  .step.highlight.active .step-tag { color: var(--cream); }
+  .step.highlight .step-body { background: var(--green); }
+  :root:not([data-theme=dark]) .progress-track { background: var(--cream); box-shadow: inset 0 0 0 1px var(--hellbraun); }
+  .step.highlight.done .step-body { background: var(--cream); }
+  .step.highlight .btn-ghost { color: var(--cream) !important; }
+  .step.highlight .btn-primary { color: var(--anthrazit) !important; }
+  .donate-btn, .bekehrung-btn-share { background: var(--dunkelbraun); color: var(--cream); }
+  .bekehrung-btn-share:hover { background: var(--hellbraun); color: var(--anthrazit); }
+  .completion-icon svg { color: var(--anthrazit); }
+
+  /* ── DUNKELMODUS: nur die sechs KFL-Palettenfarben ── */
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --brown: var(--cremeweiss);
+    --brown-muted: var(--cremeweiss);
+    --text: var(--cremeweiss);
+    --muted: var(--cremeweiss);
+    --akzent: var(--cremeweiss);
+  }
+  [data-theme=dark] body { background: var(--green); }
+  [data-theme=dark] .header::before, [data-theme=dark] .header::after { background: var(--hellgruen); }
+  [data-theme=dark] :is(.header p, .footer) { color: var(--gold); }
+  [data-theme=dark] .footer strong { color: var(--cream); }
+
+  [data-theme=dark] .progress-banner { background: var(--green); border-color: var(--hellgruen); }
+  [data-theme=dark] .progress-track { background: var(--hellgruen); }
+  [data-theme=dark] :is(.progress-label, .progress-count) { color: var(--gold); }
+
+  [data-theme=dark] .step-orb { background: var(--green); }
+  [data-theme=dark] .step-orb .step-num { color: var(--gold); }
+  [data-theme=dark] .step-orb::after { background: var(--hellgruen); }
+  [data-theme=dark] .step-body { background: var(--hellgruen); border-color: var(--hellgruen); }
+  [data-theme=dark] .step .step-tag,
+  [data-theme=dark] .step .step-tag::after { color: var(--cream); opacity: 1; }
+  [data-theme=dark] .step .step-note a { color: var(--cream); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+
+  [data-theme=dark] .step.active .step-orb { animation-name: pulse-dunkel; }
+  [data-theme=dark] .step.active .step-body { border-color: var(--gold); box-shadow: none; }
+  @keyframes pulse-dunkel {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(186,139,104,0.25); }
+    50% { box-shadow: 0 0 0 10px rgba(186,139,104,0.1); }
+  }
+
+  [data-theme=dark] .step.highlight .step-body { background: var(--dunkelbraun); border-color: var(--dunkelbraun); }
+  [data-theme=dark] .step.highlight.active .step-body { border-color: var(--gold); }
+  [data-theme=dark] .step.highlight .step-note { color: var(--cream); }
+
+  [data-theme=dark] .step.done .step-orb { border-color: var(--hellgruen); box-shadow: none; }
+  [data-theme=dark] .step.done .step-body { background: var(--green); border-color: var(--hellgruen); }
+  [data-theme=dark] .step.done .step-body::before { background: var(--hellgruen); }
+  [data-theme=dark] .step.done .step-title { color: var(--cream); text-decoration-color: var(--gold); }
+
+  [data-theme=dark] .step.skipped .step-orb { border-color: var(--dunkelbraun) !important; }
+  [data-theme=dark] .step.skipped .step-orb::after,
+  [data-theme=dark] .step.skipped .step-body::before { background: var(--dunkelbraun) !important; }
+  [data-theme=dark] .step.skipped .step-body { background: var(--green) !important; border-color: var(--hellgruen) !important; }
+
+  [data-theme=dark] :is(.btn-primary, .donate-btn, .bekehrung-btn-share, .paypal-btn) { background: var(--gold); color: var(--anthrazit) !important; }
+  [data-theme=dark] :is(.btn-primary, .bekehrung-btn-share, .paypal-btn):hover { background: var(--cream) !important; }
+  [data-theme=dark] .donate-btn { box-shadow: 0 4px 16px rgba(23,23,23,0.45); }
+
+  [data-theme=dark] :is(.modal, .bekehrung-modal) { background: var(--hellgruen); }
+  [data-theme=dark] .modal h3 { color: var(--cream); }
+  [data-theme=dark] .donate-card { background: var(--green); border-color: var(--green); }
+  [data-theme=dark] .donate-note { background: var(--hellgruen); }
+  [data-theme=dark] .copy-btn.copied { background: var(--gold); border-color: var(--gold); color: var(--anthrazit); }
+  [data-theme=dark] :is(.bekehrung-modal p, .bekehrung-btn-skip, .completion p, .completion-reset) { color: var(--cream); }
+  [data-theme=dark] .bekehrung-btn-skip { border-color: var(--gold); }
+  [data-theme=dark] .completion-icon svg { color: var(--anthrazit); }
+  [data-theme=dark] [id^=prereq-warn] { background: var(--green) !important; }
 </style>
+<script>{const R=document.documentElement;let t=null;try{t=localStorage.getItem("kfl-theme")}catch(e){}
+if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}</script>
 </head>
 <body>
 
 <!-- HEADER -->
 <div class="header">
-  <div class="logo-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1720" width="44" height="76" fill="white" aria-label="KFL Logo">
+  <button id="theme" aria-label="Hell/Dunkel wechseln"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <div class="logo-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1720" width="44" height="76" fill="#F9F7F6" aria-label="KFL Logo">
 <g transform="translate(0,1720) scale(0.1,-0.1)">
 <path d="M4670 17190 c-876 -63 -1705 -345 -2425 -823 -456 -302 -868 -686 -1202 -1119 -337 -436 -616 -960 -787 -1481 -117 -356 -188 -694 -233 -1117 -17 -155 -18 -398 -17 -4040 1 -4081 -1 -3967 45 -4300 174 -1262 832 -2414 1835 -3216 559 -447 1194 -763 1890 -939 239 -61 490 -105 739 -131 234 -25 745 -25 965 -1 508 57 925 158 1365 332 150 59 484 221 630 305 1177 677 2036 1805 2365 3108 71 281 119 584 140 872 7 96 11 1461 13 4015 2 4107 4 3911 -44 4250 -131 926 -517 1785 -1130 2520 -115 137 -369 396 -516 525 -792 696 -1761 1118 -2813 1225 -186 19 -646 27 -820 15z m40 -1419 l0 -839 -87 -12 c-431 -59 -890 -251 -1236 -517 l-59 -46 -599 599 c-329 329 -599 602 -599 606 0 4 50 47 111 95 496 395 1072 681 1675 831 256 64 586 118 737 121 l57 1 0 -839z m946 804 c727 -107 1410 -393 1999 -835 72 -54 150 -116 175 -138 l45 -41 -601 -602 -602 -602 -59 46 c-169 130 -424 274 -631 356 -189 76 -450 144 -634 166 l-58 7 0 841 0 840 101 -7 c55 -4 174 -18 265 -31z m-2778 -2681 c-271 -355 -460 -805 -519 -1236 l-12 -88 -874 0 -873 0 0 33 c0 54 29 269 55 412 102 554 310 1079 618 1565 88 138 268 382 372 503 l68 79 605 -605 605 -605 -45 -58z m5608 1032 c381 -488 656 -1052 804 -1645 55 -222 82 -375 115 -658 l6 -53 -879 0 -879 0 -12 88 c-58 421 -257 895 -518 1235 l-46 59 604 605 604 604 58 -63 c32 -35 96 -112 143 -172z m-3226 -571 c1048 -130 1830 -1016 1830 -2075 0 -565 -214 -1084 -610 -1480 -311 -311 -685 -505 -1130 -585 -145 -26 -454 -32 -617 -11 -462 59 -884 266 -1213 596 -311 310 -504 685 -586 1135 -25 142 -30 442 -9 605 89 704 516 1304 1150 1616 205 101 463 177 685 203 124 14 367 12 500 -4z m-2906 -2424 c13 -111 64 -336 106 -466 94 -288 222 -538 395 -769 l66 -90 -1170 -1170 -1171 -1171 0 1863 0 1862 884 0 883 0 7 -59z m7066 -2306 l0 -2365 -875 0 -875 0 0 2365 0 2365 875 0 875 0 0 -2365z m-1171 -2935 c826 0 1162 -3 1167 -11 3 -6 3 -339 -1 -741 -7 -666 -9 -729 -24 -725 -9 3 -94 39 -190 81 -622 272 -1214 455 -1610 497 -156 16 -496 6 -667 -20 -480 -74 -886 -211 -1556 -524 l-78 -36 0 2207 0 2208 118 17 c504 73 996 310 1394 671 92 83 265 270 278 299 3 7 6 -873 8 -1955 l2 -1968 1159 0z m-4832 3444 c240 -179 513 -316 813 -409 124 -38 317 -80 418 -91 l62 -7 0 -2352 0 -2353 -72 -37 c-40 -21 -194 -104 -343 -185 -148 -81 -314 -171 -369 -200 l-98 -53 -1564 1564 -1564 1564 1312 1312 c722 722 1314 1313 1315 1313 0 0 41 -30 90 -66z m-157 -5935 c0 -8 -198 -65 -315 -90 -68 -14 -152 -23 -260 -26 -144 -5 -172 -2 -286 21 -443 90 -1026 342 -1704 737 l-110 64 -3 990 -2 990 1340 -1340 c737 -737 1340 -1343 1340 -1346z m4375 1001 c406 -70 1028 -285 1637 -566 l128 -58 -5 -36 c-56 -429 -125 -727 -240 -1045 -50 -136 -149 -374 -162 -386 -5 -4 -87 24 -183 62 -575 228 -1077 349 -1451 349 -418 0 -900 -104 -1414 -305 -381 -148 -1087 -491 -1650 -799 -819 -449 -1142 -578 -1544 -618 -232 -22 -495 32 -899 184 l-133 51 -62 71 c-424 486 -747 1090 -917 1715 -40 144 -92 373 -86 378 2 2 45 -20 97 -48 52 -28 187 -98 300 -154 966 -484 1490 -585 2169 -419 362 89 730 256 1365 618 306 175 824 439 1165 594 601 272 1028 400 1465 436 100 8 303 -3 420 -24z m76 -2299 c180 -37 406 -102 649 -186 272 -93 340 -119 340 -130 0 -14 -160 -235 -262 -362 -646 -807 -1587 -1373 -2603 -1567 -311 -59 -442 -70 -830 -71 -288 0 -389 4 -505 18 -610 76 -1180 262 -1684 550 l-109 62 129 12 c412 39 826 179 1334 452 91 49 289 159 440 246 271 154 871 458 1165 590 480 216 866 343 1196 394 191 30 185 29 399 26 173 -3 212 -6 341 -34z"/>
 </g>
@@ -1057,8 +1173,8 @@
       <div class="donate-row">
         <span class="donate-row-label">BIC</span>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span class="donate-row-value">GENODEMIBFG</span>
-          <button class="copy-btn" onclick="copyText('GENODEMIBFG', this)">Kopieren</button>
+          <span class="donate-row-value">GENODEM1BFG</span>
+          <button class="copy-btn" onclick="copyText('GENODEM1BFG', this)">Kopieren</button>
         </div>
       </div>
       <div class="donate-note">⚠️ Für eine Spenden-Bescheinigung bitte Name und Adresse im Verwendungszweck angeben.</div>
@@ -1187,7 +1303,7 @@
     if (!warn) {
       warn = document.createElement('div');
       warn.id = 'prereq-warn-' + idx;
-      warn.style.cssText = 'margin-top:10px; padding:8px 12px; background:rgba(196,149,106,0.15); border-radius:8px; font-size:12px; color:var(--brown-muted); border-left:3px solid var(--gold);';
+      warn.style.cssText = 'margin-top:10px; padding:8px 12px; background:rgba(186,139,104,0.15); border-radius:8px; font-size:12px; color:var(--brown-muted); border-left:3px solid var(--gold);';
       body.appendChild(warn);
     }
     warn.textContent = '⚠️ Dafür musst du zuerst ' + name + ' abschließen.';
@@ -1301,6 +1417,28 @@
         btn.textContent = 'Kopieren';
         btn.classList.remove('copied');
       }, 2000);
+    });
+  }
+</script>
+<script>
+  // Hell/Dunkel wie auf groups, teams und vision27 (gemeinsamer Schlüssel kfl-theme)
+  {
+    const root = document.documentElement, knopf = document.getElementById('theme');
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', m => {
+      let t = null; try { t = localStorage.getItem('kfl-theme'); } catch (e) {}
+      if (!t) root.dataset.theme = m.matches ? 'dark' : 'light';
+    });
+    knopf.addEventListener('click', () => {
+      const n = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      const set = () => { root.dataset.theme = n; };
+      try { localStorage.setItem('kfl-theme', n); } catch (e) {}
+      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return set();
+      const k = knopf.getBoundingClientRect(), x = k.left + k.width / 2, y = k.top + k.height / 2;
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      document.startViewTransition(set).ready.then(() => root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' }
+      )).catch(() => {});
     });
   }
 </script>
