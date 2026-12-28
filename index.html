@@ -975,6 +975,14 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
 .hs{word-spacing:.12em}
 .ht-der-kfl-guide{--t:url(titel/der-kfl-guide.png);width:8.503em;aspect-ratio:8.951/1.237}
 </style>
+<style id="untertitelschrift">/* Untertitel in Glock Grotesk Medium (Wortbilder aus Canva), Farbe kommt aus der Seite */
+.step-title,.bekehrung-modal h3,.modal h3{font-family:Poppins,system-ui,sans-serif;font-weight:500;word-spacing:.14em}
+.us{--k:0.88em;display:inline-block;position:relative;overflow:hidden;white-space:nowrap;text-indent:101%;letter-spacing:0;width:calc(var(--w)*var(--k)/72);height:calc(1.56*var(--k));margin:calc(-.45*var(--k)) 0 calc(-.2*var(--k));vertical-align:calc(-.16*var(--k))}
+.us::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url(titel/untertitel.png) calc(var(--x)*var(--k)/-72) calc(var(--y)*var(--k)/-72)/calc(1400*var(--k)/72) calc(1856*var(--k)/72) no-repeat;mask:url(titel/untertitel.png) calc(var(--x)*var(--k)/-72) calc(var(--y)*var(--k)/-72)/calc(1400*var(--k)/72) calc(1856*var(--k)/72) no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact;forced-color-adjust:none}
+.step.done .us::after{content:"";position:absolute;left:0;right:0;top:56%;height:1.5px;background:var(--green)}
+[data-theme=dark] .step.done .us::after{background:var(--gold)}
+.step-title{padding-top:2px}
+</style>
 </head>
 <body>
 
@@ -1293,6 +1301,12 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme)R.dataset.theme=matchMedia("(pre
   </div>
 </div>
 
+<script>/* Untertitel als Wortbilder in Glock Grotesk Medium (Canva). Fehlt ein Wort im Bild, bleibt der ganze Text in Poppins. */
+{const W={"@kirchefuerlippstadt":[0,0,1027],"Erstbesucher-":[0,116,663],"Entscheidung":[667,116,636],"Glückwunsch":[0,232,626],"Willkommen":[630,232,621],"unterstützen":[0,348,599],"Kleingruppe":[603,348,572],"ONBOARDING":[0,464,567],"Community":[571,464,552],"Herzlichen":[0,580,511],"Instagram":[515,580,502],"WhatsApp":[0,696,489],"Gutschein":[493,696,478],"DISCOVER":[0,812,445],"Bekenne":[449,812,389],"Glauben":[842,812,386],"Gruppe":[0,928,353],"Lebens!":[357,928,348],"Werde":[709,928,340],"Taufen!":[1053,928,335],"deinen":[0,1044,331],"Teams!":[335,1044,326],"deines":[665,1044,320],"letzten":[989,1044,318],"besten":[0,1160,317],"Leben!":[321,1160,301],"BASIC":[626,1160,290],"Schau":[920,1160,285],"Team!":[0,1276,278],"STEPS":[282,1276,272],"einer":[558,1276,264],"Mach":[826,1276,245],"Jesus":[1075,1276,239],"Tritt":[0,1392,223],"dich":[227,1392,221],"dein":[452,1392,219],"Café":[675,1392,214],"Löse":[893,1392,209],"Kurs":[1106,1392,207],"Folg":[0,1508,194],"und":[198,1508,179],"Gib":[381,1508,178],"Teil":[563,1508,178],"KFL-":[745,1508,177],"den":[926,1508,177],"lass":[1107,1508,176],"der":[0,1624,174],"das":[178,1624,166],"des":[348,1624,166],"bei":[518,1624,164],"dir":[686,1624,161],"uns":[851,1624,160],"ein":[1015,1624,155],"auf":[1174,1624,150],"KFL":[0,1740,148],"im":[152,1740,138],"als":[294,1740,129],"an":[427,1740,113],"zu":[544,1740,107]},S=".step-title,.bekehrung-modal h3,.modal h3",ok=t=>t in W||!/[\p{L}\p{N}]/u.test(t),teile=s=>s.split(/(\s+)|(?<=[-\/])(?=\S)/).filter(Boolean);
+const eins=e=>{const n=[...e.childNodes].filter(k=>k.nodeType===3&&/\S/.test(k.data));if(!n.length||!n.every(k=>teile(k.data).every(ok)))return;
+n.filter(k=>teile(k.data).some(t=>t in W)).forEach(k=>{const f=document.createDocumentFragment();teile(k.data).forEach(t=>{const w=W[t];if(!w)return f.append(t);const s=document.createElement("wort-bild");s.className="us";s.textContent=t;s.style.cssText="--x:"+w[0]+";--y:"+w[1]+";--w:"+w[2];f.append(s)});k.replaceWith(f)})};
+window.untertitel=()=>document.querySelectorAll(S).forEach(eins);untertitel();
+new MutationObserver(untertitel).observe(document.body,{childList:true,subtree:true,characterData:true})}</script>
 <script>
   const TOTAL = 10;
   const SKIPPABLE = new Set([0,1,2,3,4,5,6,7,8,9]); // all steps skippable by default
